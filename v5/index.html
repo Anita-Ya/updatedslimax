@@ -1,0 +1,4260 @@
+<!DOCTYPE html>
+<html lang="gu">
+
+<head>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ?
+        n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+      };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s)
+    }(window, document, 'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+
+    fbq('init', '1730450657964536');
+    fbq('track', 'PageView');
+  </script>
+
+  <noscript>
+    <img height="1" width="1" alt="" style="display:none"
+      src="https://www.facebook.com/tr?id=1730450657964536&ev=PageView&noscript=1" />
+  </noscript>
+  <!-- End Meta Pixel Code -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <title>SLIMAX</title>
+
+  <!-- ✅ Optimized Fonts -->
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Halant:wght@400;600&display=swap" as="style"
+    onload="this.rel='stylesheet'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Halant:wght@400;600&display=swap" rel="stylesheet">
+  </noscript>
+
+ <style>
+    /* ✅ ROOT THEME */
+    :root {
+      /* Pink scale — deliberately different shades so the page never reads as
+         one flat pink. Light shades = backgrounds (dark text sits on them),
+         medium/deep shades = fills that carry WHITE text. */
+      --primary: #e85c97;      /* brand pink (medium) — icons, accents */
+      --primary-dark: #b81e5b; /* deep pink — statement banners, text on light */
+      --primary-soft: #ffd6e6; /* soft pink — subtle pills / fills */
+      --pink-tint: #fff2f8;    /* lightest pink — gentle section wash */
+      --secondary: #5a1730;    /* plum — headings on white/light backgrounds */
+      --white: #fff;
+      --black: #000;
+      --ink: #2e1a22;          /* soft dark plum — body text (never pure black) */
+      --glass: rgba(232, 92, 151, 0.25);
+      /* Accent = "buy now" only. Reserved for order actions so it keeps its
+         pull — never use it for decoration or section backgrounds. */
+      --accent: #d6336c;
+      --accent-hi: #e64980;
+      --cream: #fff7fb;
+    }
+
+    /* GLOBAL */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      font-family: 'Halant', 'Source Sans 3', serif;
+      background-color: #ffffff;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .bar {
+      max-width: 450px;
+      width: 100%;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* LIGHT SWEEP EFFECT */
+    .bar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -50%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      transition: 0.6s;
+    }
+
+    .bar:hover::before {
+      left: 120%;
+    }
+
+    /* LOGO (FIXED PREMIUM HOVER) */
+    .logo {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 2px;
+      position: relative;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    /* underline */
+    .logo::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0%;
+      height: 2px;
+      background: var(--white);
+      border-radius: 10px;
+      transition: 0.35s ease;
+    }
+
+    /* glow dot */
+    .logo::before {
+      content: "";
+      position: absolute;
+      right: -10px;
+      top: 6px;
+      width: 6px;
+      height: 6px;
+      background: var(--white);
+      border-radius: 50%;
+      opacity: 0;
+      transition: 0.3s ease;
+    }
+
+    /* HOVER */
+    .logo:hover {
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .logo:hover::after {
+      width: 100%;
+    }
+
+    .logo:hover::before {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+
+    /* BUTTON — nav "buy" action, deep pink so it reads as the action on the pink bar */
+    .button {
+      padding: 8px 16px;
+      background: var(--accent);
+      color: var(--white);
+      border-radius: 30px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 22px;
+      box-shadow: 0 4px 12px rgba(214, 51, 108, .35);
+      transition: 0.3s ease;
+    }
+
+    /* BUTTON HOVER */
+    .button:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 18px rgba(214, 51, 108, .5);
+    }
+
+    /* BUTTON */
+    .btn {
+      padding: 16px 40px;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 12px;
+      border: none;
+      background: var(--secondary);
+      cursor: pointer;
+      margin: 10px auto;
+      display: block;
+      width: 55%;
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      width: 30%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.3);
+      top: 0;
+      left: -40%;
+      transform: skewX(-20deg);
+    }
+
+    .btn:hover::before {
+      left: 120%;
+      transition: 1.5s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 430px) {
+      .btn {
+        width: 50% !important;
+        font-size: 15px !important;
+        margin: 10px auto !important;
+      }
+    }
+
+
+    /* SECTION BASE */
+    .sec {
+      width: 100%;
+      max-width: 450px;
+      background: var(--primary);
+      color: var(--white);
+      border-bottom: 2px solid white;
+    }
+
+    .sect {
+      width: 100%;
+      max-width: 450px;
+      background: var(--secondary);
+      color: var(--white);
+      padding: 20px;
+      border-bottom: 2px solid white;
+    }
+
+    .images {
+      max-width: 450px;
+      width: 100%;
+      align-items: center;
+      padding: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 430px) {
+      .logo {
+        font-size: 26px;
+      }
+
+      .cta-btn {
+        font-size: 13px;
+        padding: 8px 12px;
+      }
+    }
+
+
+    /* SECTION-1 */
+    .pain-story {
+      width: 100%;
+      max-width: 450px;
+      overflow: hidden;
+    }
+
+    .header-title {
+      padding: 30px 20px;
+      text-align: center;
+
+    }
+
+    .header-title h2 {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    /* The Unique Diagonal Layout */
+    .block {
+      position: relative;
+      display: flex;
+      height: 160px;
+      margin-bottom: 5px;
+      overflow: hidden;
+      transition: 0.5s ease;
+      cursor: pointer;
+    }
+
+    /* Image Half */
+    .block-img {
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      clip-path: polygon(0 0, 100% 0, 80% 100%, 0% 100%);
+      transition: 0.6s ease;
+      filter: grayscale(80%);
+    }
+
+    .block:nth-child(even) .block-img {
+      order: 2;
+      clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+
+    .block-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Text Half */
+    .block-info {
+      width: 50%;
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      background: var(--white);
+      transition: 0.4s ease;
+    }
+
+    .block-info p {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    /* HOVER EFFECTS */
+    .block:hover .block-img {
+      filter: grayscale(0%);
+      width: 60%;
+    }
+
+    .block:hover .block-info {
+      width: 40%;
+      background: var(--primary);
+    }
+
+    .block:hover .block-info p {
+      color: var(--secondary);
+      transform: scale(1.1);
+    }
+
+    /* Conclusion */
+    .truth-banner {
+      margin-top: 20px;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      text-align: center;
+      clip-path: polygon(0 15%, 100% 0, 100% 85%, 0% 100%);
+    }
+
+    .truth-banner h3 {
+      font-size: 20px;
+      color: var(--white);
+      font-weight: 900;
+      margin-bottom: 2px;
+    }
+
+    .truth-banner p {
+      font-size: 18px;
+      color: var(--white);
+      line-height: 1.2;
+      font-weight: 500;
+    }
+
+    .alert-dot {
+      height: 10px;
+      width: 10px;
+      background-color: var(--white);
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(2);
+      }
+    }
+
+
+    /* section-2 */
+
+    .section-product {
+      background: var(--secondary);
+      padding: 8px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      contain: layout style paint;
+    }
+
+    .section-product::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 50% 60%, rgba(232, 92, 151, .1), transparent 70%);
+    }
+
+    .product-img-wrap {
+      width: 300px;
+      height: 300px;
+      margin: 0 auto 24px;
+      position: relative;
+      animation: float 4s ease infinite;
+    }
+
+    .product-img {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      border: 3px solid rgba(232, 92, 151, .3);
+      box-shadow: 0 0 60px rgba(232, 92, 151, .25), 0 0 120px rgba(232, 92, 151, .1);
+      object-fit: cover;
+    }
+
+    .product-ring {
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 1px solid rgba(232, 92, 151, .2);
+      animation: spin 12s linear infinite;
+    }
+
+    .product-ring::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      transform: translateX(-50%) translateY(-50%);
+    }
+
+    .product-name {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: -16px;
+    }
+
+    .product-tagline {
+      font-size: 18px;
+      color: white;
+      margin-bottom: 20px
+    }
+
+    .product-badges {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px
+    }
+
+    .pbadge {
+      background: rgba(232, 92, 151, .12);
+      border: 1px solid rgba(232, 92, 151, .3);
+      font-size: 18;
+      font-weight: 700;
+      color: var(--white);
+      padding: 5px;
+      border-radius: 10px;
+      transition: background .3s, transform .3s;
+    }
+
+    .pbadge:hover {
+      background: rgba(232, 92, 151, .25);
+      transform: scale(1.06)
+    }
+
+
+
+    /* video-section */
+
+    /* ✅ MAIN TESTIMONIAL SECTION - 450px width fixed */
+    .testimonial-section {
+      width: 450px;
+      max-width: 100%;
+      background: var(--secondary);
+      border: 1px solid var(--primary);
+      padding: 22px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    /* Chota counter - heading ke upar */
+    .counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: var(--ink);
+      font-size: 22px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Mute / Unmute button */
+    .mute-btn {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      background: rgba(0, 0, 0, 0.55);
+      color: var(--white);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .mute-btn:hover {
+      background: rgba(0, 0, 0, 0.75);
+    }
+
+    .counter span.dot {
+      width: 8px;
+      height: 8px;
+      background: var(--secondary);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Heading */
+    .testimonial-section h2 {
+      color: var(--white);
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .testimonial-section p.sub {
+      color: var(--primary);
+      font-size: 18px;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    /* Video wrapper - PORTRAIT MODE (9:16) */
+    .video-wrapper {
+      width: 100%;
+      max-width: 260px;
+      aspect-ratio: 9 / 16;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--primary);
+      position: relative;
+      background: var(--black);
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Playing indicator badge */
+    .live-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.55);
+      color: var(--white);
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .live-badge.show {
+      opacity: 1;
+    }
+
+    .live-badge .blink {
+      width: 6px;
+      height: 6px;
+      background: #ff4b4b;
+      border-radius: 50%;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.2;
+      }
+    }
+
+
+
+
+
+
+    /* section-3 */
+    .section-how {
+      background: var(--secondary);
+      padding: 18px 20px;
+      contain: layout style paint;
+    }
+
+    .sec-title {
+      color: var(--primary);
+      font-size: 32px;
+      text-align: center;
+      margin-bottom: -20px;
+    }
+
+    .steps-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 28px
+    }
+
+    .step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 20px 0;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 24px;
+      top: 64px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--primary), rgba(232, 92, 151, .1));
+    }
+
+    .step-num {
+      flex: 0 0 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--white);
+      flex-shrink: 0;
+      box-shadow: 0 4px 20px rgba(232, 92, 151, .4);
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .step:hover .step-num {
+      transform: scale(1.12);
+      box-shadow: 0 8px 32px rgba(232, 92, 151, .6)
+    }
+
+    .step-icon-img {
+      width: 100px;
+      height: 100px;
+      border-radius: 16px;
+      object-fit: cover;
+      margin-top: 8px;
+      flex-shrink: 0;
+      border: 1px solid rgba(232, 92, 151, .2);
+      transition: transform .35s, box-shadow .35s;
+    }
+
+    .step:hover .step-icon-img {
+      transform: scale(1.05);
+      box-shadow: var(--sh)
+    }
+
+    .step-body {
+      flex: 1
+    }
+
+    .step-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px
+    }
+
+    .step-desc {
+      font-size: 18px;
+      color: white;
+      line-height: 1.6
+    }
+
+
+    /* section-4 */
+    .pain-wrapper {
+      width: 450px;
+      padding: 40px 0;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    .pain-title {
+      text-align: center;
+      padding: 0 30px;
+      margin-bottom: 40px;
+    }
+
+    .pain-title h2 {
+      color: var(--secondary);
+      font-size: 32px;
+      margin: 0;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+
+
+    .item-stack {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      padding: 20px 30px;
+      border-bottom: 1px solid #333;
+      transition: all 0.5s ease;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* Hover Effect */
+    .item-row:hover {
+      background: var(--secondary);
+      transform: scale(1.05);
+      z-index: 10;
+      border-bottom-color: transparent;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .item-img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 3px solid var(--secondary);
+      transition: all 0.5s ease;
+    }
+
+    .item-row:hover .item-img {
+      border-radius: 15px;
+      border-color: #fff;
+      transform: rotate(-10deg);
+    }
+
+    .item-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .item-content {
+      margin-left: 25px;
+    }
+
+    .item-content p {
+      color: var(--ink);
+      font-size: 18px;
+      margin: 0;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .item-content p span {
+      color: var(--secondary);
+      font-size: 20px;
+    }
+
+    .item-row:hover .item-content p {
+      color: #fff;
+    }
+
+    .item-row:hover .item-content p span {
+      color: var(--primary);
+    }
+
+
+    /* section-5-6 */
+    .container-450 {
+      max-width: 450px;
+      width: 100%;
+      background: linear-gradient(135deg, #ffffff 0%, #ffe9f3 100%);
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    /* HEADER */
+    .header-section {
+      background: var(--secondary);
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .header-section h2 {
+      color: var(--primary);
+      margin: 0;
+      font-size: 32px;
+    }
+
+    /* CONTENT */
+    .content-card {
+      margin: -20px 20px 20px 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      transition: 0.3s ease;
+    }
+
+    /* Hover Lift */
+    .content-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    /* DOCTOR IMAGE */
+    .doctor-img {
+      display: block;
+      width: 100%;
+      height: 270px;
+      border-radius: 15px;
+      object-fit: contain;
+      object-position: center;
+      background: #fff;
+      margin-bottom: 15px;
+      transition: 0.4s ease;
+    }
+
+    /* Image Hover Zoom */
+    .doctor-img:hover {
+      transform: scale(1.05);
+    }
+
+    /* TEXT */
+    .highlight-text {
+      color: var(--secondary);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 15px;
+      border-left: 4px solid var(--primary);
+      padding-left: 15px;
+      font-size: 20px;
+    }
+
+    .highlight-text strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 7px;
+      font-size: 22px;
+    }
+
+    .highlight-text span {
+      display: block;
+      font-weight: 500;
+    }
+
+    .description {
+      font-size: 18px;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .description strong {
+      color: var(--secondary);
+    }
+
+    .description b {
+      color: var(--primary);
+    }
+
+    .natural-support {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f2fbf7;
+      border: 1px solid #bfe6d5;
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 18px;
+    }
+
+    .natural-support > span {
+      font-size: 24px;
+    }
+
+    .natural-support p {
+      margin: 0;
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .natural-support strong {
+      color: var(--secondary);
+    }
+
+    /* PRODUCT */
+    .product-box {
+      background: white;
+      border: 2px dashed var(--primary);
+      border-radius: 15px;
+      padding: 15px;
+      text-align: center;
+      transition: 0.3s ease;
+    }
+
+    /* Product Hover */
+    .product-box:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-namee {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    /* BADGES */
+    .trust-badges {
+      display: flex;
+      justify-content: space-around;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    .badge-item {
+      text-align: center;
+      font-size: 18px;
+      color: var(--ink);
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    /* Badge Hover */
+    .badge-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .badge-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--secondary);
+      border-radius: 50%;
+      margin: 0 auto 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .badge-icon img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50px;
+    }
+
+    .badge-item:hover .badge-icon {
+      background: var(--primary);
+    }
+
+    /* CTA */
+    .cta-button {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    /* CTA Hover */
+    .cta-button:hover {
+      background: #c2185b;
+      letter-spacing: 1px;
+      transform: scale(1.02);
+    }
+
+
+    /* section-7 */
+
+    .section-compare {
+      background: var(--secondary);
+      padding: 18px 0;
+      contain: layout style paint;
+    }
+
+    .compare-table {
+      margin-top: 24px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    .compare-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      background: var(--primary);
+      padding: 14px 0;
+    }
+
+    .compare-col-head {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      padding: 0 8px;
+    }
+
+    .compare-col-head.gold {
+      color: var(--secondary)
+    }
+
+    .compare-col-head.grey {
+      color: white
+    }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-top: 1px solid rgba(255, 255, 255, .06);
+      transition: background .3s;
+    }
+
+    .compare-row:hover {
+      background: rgba(232, 92, 151, .04)
+    }
+
+    .compare-cell {
+      padding: 14px 8px;
+      text-align: center;
+      font-size: 18px;
+      color: rgba(255, 255, 255, .6);
+      border-right: 1px solid rgba(255, 255, 255, .05);
+    }
+
+    .compare-cell:last-child {
+      border-right: none
+    }
+
+    .compare-cell.feature {
+      text-align: left;
+      padding-left: 14px;
+      color: white
+    }
+
+    .compare-cell .tick {
+      color: var(--primary);
+      font-size: 1.1rem
+    }
+
+    .compare-cell .cross {
+      color: rgb(212, 44, 44);
+      font-size: 1.1rem
+    }
+
+    .compare-cell.gold-col {
+      background: rgba(232, 92, 151, .06)
+    }
+
+
+    /* section-8 */
+    .usage-section {
+      width: 100%;
+      max-width: 450px;
+    }
+
+    /* Header */
+    .title-area {
+      margin-bottom: 50px;
+      text-align: left;
+      position: relative;
+    }
+
+    .title-area h2 {
+      font-size: 32px;
+      color: var(--secondary);
+      line-height: 0.9;
+      margin-top: 30px;
+      text-align: center;
+    }
+
+
+
+    /* Portal Item */
+    .portal-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 40px;
+      position: relative;
+      transition: 0.4s ease;
+      margin-left: 20px;
+    }
+
+    /* Number Box */
+    .portal-num {
+      width: 80px;
+      height: 80px;
+      background: var(--secondary);
+      border: 1px solid white;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: white;
+      flex-shrink: 0;
+      transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+
+    .portal-num::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 22px;
+      padding: 2px;
+      mask-composite: exclude;
+      opacity: 0.2;
+      transition: 0.5s;
+    }
+
+    /* Content */
+    .portal-content {
+      padding-left: 20px;
+    }
+
+    .portal-content h4 {
+      color: var(--secondary);
+      font-size: 20x;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 5px;
+      font-weight: 800;
+    }
+
+    .portal-content p {
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    .portal-content p b {
+      color: var(--secondary);
+      text-decoration: underline;
+      text-decoration-color: var(--secondary);
+      text-underline-offset: 4px;
+    }
+
+    /* Hover */
+    .portal-item:hover {
+      transform: translateX(10px);
+    }
+
+    .portal-item:hover .portal-num {
+      background: var(--secondary);
+      color: #fff;
+      transform: rotate(-10deg) scale(1.1);
+      box-shadow: 0 10px 30px rgba(255, 62, 62, 0.3);
+    }
+
+    .portal-item:hover .portal-num::after {
+      opacity: 1;
+    }
+
+
+    @keyframes pulse {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(1.2);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+
+    /* section-9 */
+    .ba-wrap {
+      max-width: 450px;
+      width: 100%;
+      background: #fff;
+      padding: 32px 18px 36px;
+
+    }
+
+
+    .ba-heading {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.28;
+      margin-bottom: 26px;
+      text-align: center;
+    }
+
+    .ba-heading span {
+      color: var(--primary-dark);
+    }
+
+    .ba-timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ba-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    .ba-card:hover {
+      transform: scale(1.02);
+    }
+
+    /* IMAGE */
+    .ba-img-zone {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      overflow: hidden;
+    }
+
+    .ba-img-zone img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .ba-card:hover .ba-img-zone img {
+      transform: scale(1.06);
+    }
+
+    .ba-img-label {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+
+    /* BODY */
+    .ba-body {
+      padding: 18px 16px 20px;
+    }
+
+    .ba-body-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .ba-body-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .ba-body-label {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .ba-body-sublabel {
+      font-size: 18px;
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    .ba-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ba-point {
+      display: flex;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .ba-point-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+
+    .ba-point-text {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.45;
+      font-family: 'Tiro Devanagari Hindi', serif;
+    }
+
+    /* BEFORE */
+    .ba-card-before {
+      background: #fff5f5;
+      border: 1.5px solid #F7C1C1;
+    }
+
+    .ba-card-before .ba-img-label {
+      background: #791F1F;
+      color: #fff;
+    }
+
+    .ba-card-before .ba-body-icon {
+      background: #FCEBEB;
+    }
+
+    .ba-card-before .ba-body-label {
+      color: #791F1F;
+    }
+
+    .ba-card-before .ba-body-sublabel {
+      color: #791F1F;
+    }
+
+    .ba-card-before .ba-point-dot {
+      background: #FCEBEB;
+      color: #791F1F;
+    }
+
+    .ba-card-before .ba-point-text {
+      color: #791F1F;
+    }
+
+    /* AFTER */
+    .ba-card-after {
+      background: #f0fdf7;
+      border: 1.5px solid #9FE1CB;
+    }
+
+    .ba-card-after .ba-img-label {
+      background: var(--secondary);
+      color: #fff;
+    }
+
+    .ba-card-after .ba-body-icon {
+      background: #E1F5EE;
+    }
+
+    .ba-card-after .ba-body-label {
+      color: #085041;
+    }
+
+    .ba-card-after .ba-body-sublabel {
+      color: var(--secondary);
+    }
+
+    .ba-card-after .ba-point-dot {
+      background: #E1F5EE;
+      color: var(--secondary);
+    }
+
+    .ba-card-after .ba-point-text {
+      color: #085041;
+    }
+
+    /* ARROW */
+    .ba-arrow-pill {
+      background: var(--primary);
+      color: #fff;
+      font-size: 18px;
+      padding: 7px 18px;
+      border-radius: 20px;
+      text-align: center;
+      margin: 15px auto;
+    }
+
+    /* RESULT */
+    .ba-result-banner {
+      margin-top: 18px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 18px;
+      padding: 18px 16px;
+      display: flex;
+      gap: 14px;
+
+    }
+
+    .ba-result-text strong {
+      color: var(--white);
+      font-size: 20px;
+    }
+
+    .ba-result-text p {
+      color: var(--white);
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+
+    /* section-10 */
+    .ofr-sec {
+      background: var(--secondary);
+      padding: 36px 20px;
+      position: relative;
+      overflow: hidden;
+      max-width: 450px;
+      width: 100%;
+    }
+
+    .ofr-sec::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--primary);
+    }
+
+    .ofr-title {
+      color: var(--primary);
+      text-align: center;
+      font-size: 32px;
+    }
+
+    .ofr-discount-wrap {
+      text-align: center;
+      margin: 14px 0 0;
+    }
+
+    .ofr-discount-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--primary), #ffc2da);
+      color: var(--secondary);
+      font-weight: 900;
+      font-size: 22px;
+      padding: 10px 28px;
+      border-radius: 50px;
+      box-shadow: 0 8px 20px rgba(232, 92, 151, .5), inset 0 1px 0 rgba(255, 255, 255, .6);
+      letter-spacing: .5px;
+      animation: pulse 2s infinite;
+      border: 2px dashed rgba(255, 255, 255, .6);
+    }
+
+    .ofr-discount-badge .ofr-tag-icon {
+      font-size: 24px;
+    }
+
+    .ofr-discount-badge .ofr-tag-sub {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--secondary);
+      opacity: .8;
+      letter-spacing: 1px;
+    }
+
+    .ofr-count-wrap {
+      background: rgba(232, 92, 151, .12);
+      border: 1px solid rgba(232, 92, 151, .3);
+      padding: 16px;
+      margin: 16px 0;
+      text-align: center;
+    }
+
+    .ofr-count-label {
+      color: white;
+      font-size: 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .ofr-count-label i {
+      color: var(--primary);
+    }
+
+    .ofr-count {
+      display: flex;
+      justify-content: center;
+      gap: 10px
+    }
+
+    .ofr-block {
+      background: rgba(255, 255, 255, .1);
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-align: center;
+      min-width: 54px;
+    }
+
+    .ofr-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+    }
+
+    .ofr-lbl {
+      color: white;
+      font-size: 16px
+    }
+
+    .ofr-img-box {
+      margin: 18px 0;
+      text-align: center;
+    }
+
+    .ofr-img-box img {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      transition: 0.3s;
+    }
+
+    .ofr-img-box img:hover {
+      transform: scale(1.05);
+    }
+
+    .ofr-perks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 18px 0
+    }
+
+    .ofr-perk {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, .07);
+      padding: 16px 8px;
+      text-align: center;
+      color: #fff;
+      font-size: 15px;
+      border-radius: 16px;
+      border: 1.5px solid var(--primary);
+      box-shadow: 0 0 10px rgba(232, 92, 151, .25);
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .ofr-perk .ofr-icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(232, 92, 151, .5);
+      transition: 0.3s;
+    }
+
+    .ofr-perk .ofr-icon-circle i {
+      font-size: 20px;
+      color: var(--secondary);
+    }
+
+    .ofr-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-hi), var(--accent));
+      color: var(--white);
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 18px 24px;
+      border-radius: 50px;
+      text-align: center;
+      border: none;
+      box-shadow: 0 6px 24px rgba(214, 51, 108, .5);
+      transition: transform .2s, box-shadow .2s;
+      animation: pulse 2s infinite;
+      text-decoration: none;
+      margin-top: 20px;
+    }
+
+    .ofr-btn i {
+      font-size: 1.2rem;
+    }
+
+    .ofr-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(214, 51, 108, .65);
+      animation: none
+    }
+
+    .ofr-sub {
+      text-align: center;
+      font-size: 15px;
+      color: white;
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .ofr-sub i {
+      color: var(--primary);
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.03)
+      }
+
+      100% {
+        transform: scale(1)
+      }
+    }
+
+    .ofr-sec:hover {
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      transform: translateY(-4px);
+      transition: 0.4s;
+    }
+
+    .ofr-block:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px) scale(1.05);
+      transition: 0.3s;
+    }
+
+    .ofr-img-box img:hover {
+      transform: scale(1.08) rotate(-1deg);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .ofr-perk:hover {
+      background: var(--secondary);
+      transform: translateY(-4px) scale(1.05);
+    }
+
+    .ofr-perk:hover .ofr-icon-circle {
+      transform: scale(1.15) rotate(-6deg);
+    }
+
+    .ofr-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 40px rgba(214, 51, 108, .7);
+      letter-spacing: 1px;
+    }
+
+
+    /* section-11 — ORDER FORM
+       Every other band on this page is flat pink or white. This one is a
+       third look on purpose (dark plum band + white card + pink) so the eye stops
+       here and reads it as "act", not as more content. */
+    .order-band {
+      background: linear-gradient(165deg, #4a1230 0%, var(--secondary) 100%) !important;
+      padding: 34px 16px 30px;
+      border-top: 4px solid var(--accent);
+    }
+
+    .form-box {
+      max-width: 450px;
+      width: 100%;
+      background: var(--cream);
+      border: 2px solid var(--accent);
+      border-radius: 20px;
+      padding: 30px 22px 24px;
+      color: var(--secondary);
+      position: relative;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, .45);
+    }
+
+    /* Badge notches into the card's top edge */
+    .form-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      padding: 6px 18px;
+      border-radius: 30px;
+      box-shadow: 0 6px 16px rgba(214, 51, 108, .5);
+    }
+
+    /* Heading */
+    .form-box h2 {
+      font-size: 21px;
+      line-height: 1.35;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 14px;
+      color: var(--secondary);
+    }
+
+    .form-urgency {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(214, 51, 108, .09);
+      border: 1px dashed var(--accent);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    /* Input container */
+    .input-group {
+      margin-bottom: 14px;
+    }
+
+    /* Label — dark on cream. The old white-on-gold was ~1.9:1 and unreadable. */
+    .form-box label {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: block;
+      color: var(--secondary);
+    }
+
+    /* Input fields */
+    .form-box input,
+    .form-box textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1.5px solid #f3c9db;
+      background: var(--white);
+      outline: none;
+      font-size: 16px;
+      font-family: inherit;
+      color: #222;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .form-box textarea {
+      resize: vertical;
+    }
+
+    .form-box input:focus,
+    .form-box textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(214, 51, 108, .15);
+    }
+
+    /* Price row */
+    .price-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(40, 73, 0, .06);
+      border: 1.5px dashed var(--secondary);
+      border-radius: 12px;
+      padding: 12px 10px;
+      margin: 18px 0 14px;
+    }
+
+    .price-strike {
+      font-size: 16px;
+      font-weight: 600;
+      color: #9a9a9a;
+      text-decoration: line-through;
+    }
+
+    .price-final {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--secondary);
+      line-height: 1;
+    }
+
+    .price-save {
+      background: var(--accent);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 20px;
+    }
+
+    .btn-cta {
+      width: 100%;
+      padding: 16px;
+      font-size: 18px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-hi), var(--accent));
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      margin-top: 4px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(214, 51, 108, .4);
+      animation: ctaPulse 2s infinite;
+      transition: transform .2s;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      animation: none;
+    }
+
+    .form-trust {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #9a5f75;
+    }
+
+    /* Pink halo — pulses the primary product-pink around the CTA */
+    @keyframes ctaPulse {
+      0% {
+        box-shadow: 0 8px 22px rgba(214, 51, 108, .4), 0 0 0 0 rgba(214, 51, 108, .5)
+      }
+
+      70% {
+        box-shadow: 0 8px 22px rgba(214, 51, 108, .4), 0 0 0 16px rgba(214, 51, 108, 0)
+      }
+
+      100% {
+        box-shadow: 0 8px 22px rgba(214, 51, 108, .4), 0 0 0 0 rgba(214, 51, 108, 0)
+      }
+    }
+
+    @media (max-width: 480px) {
+
+      .order-band {
+        padding: 30px 12px 26px;
+      }
+
+      .form-box {
+        padding: 28px 16px 22px;
+      }
+
+      .form-box h2 {
+        font-size: 18px;
+        text-align: center;
+      }
+
+      .form-box label {
+        font-size: 13.5px;
+      }
+
+      .form-box input,
+      .form-box textarea {
+        font-size: 15px;
+        padding: 11px;
+        border-radius: 8px;
+      }
+
+      .price-final {
+        font-size: 24px;
+      }
+
+      .btn-cta {
+        font-size: 16px;
+        padding: 14px;
+        border-radius: 10px;
+      }
+
+      .form-trust {
+        font-size: 11px;
+      }
+    }
+
+
+    /* section-12 */
+    .usage-section {
+      width: 90%;
+      max-width: 450px;
+      position: relative;
+    }
+
+    /* Header */
+    .header-box {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header-box h2 {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--secondary);
+      text-transform: uppercase;
+      margin-top: 30px;
+    }
+
+
+    /* Timeline */
+    .timeline-path {
+      position: relative;
+      padding-left: 30px;
+    }
+
+    .timeline-path::before {
+      content: '';
+      position: absolute;
+      left: 25px;
+      top: 10px;
+      bottom: 0;
+      width: 2px;
+      background: var(--secondary);
+    }
+
+    /* Step */
+    .step-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .step-node {
+      position: absolute;
+      left: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 12px;
+      background: var(--secondary);
+      border-radius: 50%;
+      z-index: 2;
+      box-shadow: 0 0 10px var(--secondary);
+    }
+
+    /* Card */
+    .card-body {
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      background: var(--secondary);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: 0.4s ease;
+      backdrop-filter: blur(5px);
+      cursor: pointer;
+      margin-left: 20px;
+    }
+
+    .img-container {
+      width: 70px;
+      height: 70px;
+      border-radius: 15px;
+      overflow: hidden;
+      flex-shrink: 0;
+      margin-right: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Text */
+    .text-content p {
+      color: var(--primary);
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    .text-content p b {
+      color: #fff;
+    }
+
+    /* Hover */
+    .step-item:hover .card-body {
+      transform: translateX(10px);
+      border-color: var(--secondary);
+    }
+
+
+
+    /* Footer */
+    .pro-tip {
+      margin-top: 10px;
+      background: rgba(0, 255, 136, 0.05);
+      border: 1px dashed var(--secondary);
+      padding: 15px;
+      border-radius: 20px;
+      text-align: center;
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 20px;
+      margin-left: 40px;
+    }
+
+
+    /* section-13 */
+    .wrapper {
+      width: 90%;
+      margin-left: 20px;
+      margin-bottom: 40px;
+      max-width: 450px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .main-title {
+      text-align: center;
+      font-size: 32px;
+      color: var(--secondary);
+      font-weight: 800;
+      margin-bottom: -10px;
+      margin-top: 30px;
+      text-transform: uppercase;
+    }
+
+    /* Split Card Design */
+    .split-card {
+      display: flex;
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 180px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+      border: 1px solid #eee;
+    }
+
+    /* Image Side (40%) */
+    .image-side {
+      width: 40%;
+      position: relative;
+    }
+
+    .image-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Label on Image */
+    .img-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      font-size: 19px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+
+    /* Content Side (60%) */
+    .content-side {
+      width: 60%;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+    }
+
+    .stars {
+      color: var(--secondary);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .quote {
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .success-text {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    /* Alternating Layout */
+    .split-card:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .split-card:nth-child(even) .content-side {
+      text-align: right;
+    }
+
+
+    /* ─── section-14 FAQ ─── */
+    .faq-section {
+      background: var(--primary)
+    }
+
+    .faq-item {
+      border: 1px solid #eee;
+      border-radius: 10px;
+      margin: 10px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 18px;
+      user-select: none;
+      color: var(--ink);
+      background-color: white;
+
+    }
+
+    .faq-q .arrow {
+      transition: transform .3s;
+      color: var(--secondary);
+    }
+
+    .faq-item.open .faq-q .arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease, padding .35s;
+      background: #f9fffe;
+      font-size: .82rem;
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 0 16px;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 200px;
+      padding: 0 16px 14px;
+    }
+
+    /* ─── CTA BUTTON ─── */
+    .cta-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-hi), var(--accent));
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 16px;
+      border-radius: 40px;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(214, 51, 108, .45);
+    }
+
+    /* ─── DISCLAIMER ─── */
+    .disclaimer {
+      background: #f5f5f5;
+      border-top: 1px solid #e4e4e4;
+      padding: 16px 20px;
+      text-align: center;
+    }
+
+    .disclaimer p {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      justify-content: center;
+      max-width: 380px;
+      margin: 0 auto;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #6b6b6b;
+      text-align: left;
+    }
+
+    .disclaimer strong {
+      color: #4a4a4a;
+      font-weight: 700;
+    }
+
+    .disclaimer .disc-icon {
+      flex-shrink: 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ─── FOOTER ─── */
+    .site-footer {
+      width: 100%;
+      max-width: 450px;
+      background: var(--secondary);
+      padding: 28px 24px 32px;
+      text-align: center;
+      /* keeps the last line clear of the fixed sticky CTA */
+      padding-bottom: 90px;
+    }
+
+    .footer-logo {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .footer-meta-disclaimer {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, .7);
+      max-width: 340px;
+      margin: 0 auto 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(232, 92, 151, .25);
+    }
+
+    .footer-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      transition: color .25s ease;
+    }
+
+    .footer-link-btn:hover {
+      color: var(--white);
+    }
+
+    .footer-sep {
+      color: rgba(232, 92, 151, .4);
+      font-size: 13px;
+    }
+
+    .footer-copy {
+      margin-top: 18px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, .55);
+    }
+
+    /* ─── POLICY MODAL ─── */
+    .policy-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .65);
+      backdrop-filter: blur(6px);
+      z-index: 10000;
+      padding: 16px;
+      /* display:none until .open — without this the modal renders inline on the page */
+      display: none;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .policy-overlay.open {
+      display: flex;
+    }
+
+    .policy-modal {
+      width: 450px;
+      max-width: 100%;
+      max-height: 85vh;
+      margin: auto;
+      background: var(--white);
+      border: 1px solid var(--primary);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .5);
+    }
+
+    .policy-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    .policy-modal-head h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .policy-modal-close {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      background: var(--primary);
+      color: var(--secondary);
+      border: none;
+      border-radius: 50%;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .policy-modal-close:hover {
+      background: var(--white);
+    }
+
+    .policy-modal-body {
+      padding: 18px 16px 22px;
+      overflow-y: auto;
+      color: #333;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .policy-modal-body h4 {
+      margin: 16px 0 6px;
+      font-size: 15px;
+      color: var(--secondary);
+    }
+
+    .policy-modal-body ul {
+      padding-left: 20px;
+      margin: 6px 0;
+    }
+
+    .policy-modal-body li {
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 480px) {
+      .disclaimer p {
+        font-size: 12px;
+      }
+
+      .site-footer {
+        padding: 24px 18px 84px;
+      }
+
+      .footer-logo {
+        font-size: 22px;
+      }
+
+      .footer-meta-disclaimer {
+        font-size: 11.5px;
+      }
+
+      .footer-links {
+        gap: 8px;
+      }
+
+      .footer-link-btn {
+        font-size: 12.5px;
+      }
+
+      .footer-copy {
+        font-size: 11px;
+      }
+    }
+
+    /* ─── STICKY CTA — PREMIUM HIGH-CONTRAST REDESIGN ─── */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 450px;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(232, 92, 151, .22), transparent 34%),
+        linear-gradient(135deg, #3f1029 0%, #5a1730 58%, #451026 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 12px;
+      z-index: 999;
+      border-top: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 -10px 30px rgba(45, 8, 27, .24);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      gap: 10px;
+    }
+
+    .sticky-price {
+      flex: 1 1 61%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      color: #fff;
+    }
+
+    .sticky-price-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .sticky-kicker {
+      color: #ffd8e8;
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 800;
+      white-space: nowrap;
+      letter-spacing: .15px;
+    }
+
+    .sticky-offer-popup {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: #fff;
+      color: #5a1730;
+      font-size: 13px !important;
+      line-height: 1;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.75);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, .20);
+      white-space: nowrap;
+      animation: stickyOfferPulse 2.2s ease-in-out infinite;
+    }
+
+    .sticky-price-amt {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      line-height: 1;
+      min-height: 26px;
+    }
+
+    .sticky-price-amt .sticky-price-strike {
+      font-size: 12px !important;
+      font-weight: 700;
+      color: rgba(255,255,255,.55);
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .sticky-price-amt strong {
+      font-size: 24px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -.4px;
+      text-shadow: 0 2px 10px rgba(0,0,0,.18);
+    }
+
+    .sticky-trust {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 7px;
+      color: #ffe8f1;
+      font-size: 9.5px;
+      line-height: 1.2;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: .96;
+    }
+
+    .sticky-trust b {
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .sticky-cta .cta-btn {
+      flex: 0 0 38%;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #ff5c9a 0%, #e23879 52%, #c72562 100%);
+      color: #fff;
+      font-weight: 900;
+      font-size: 15px;
+      padding: 12px 11px;
+      border-radius: 16px;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid rgba(255,255,255,.28);
+      box-shadow:
+        0 8px 20px rgba(214, 51, 108, .35),
+        inset 0 1px 0 rgba(255,255,255,.25);
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+      text-align: center;
+      animation: stickyCtaGlow 2.2s ease-in-out infinite;
+    }
+
+    .sticky-cta .cta-btn .cta-arrow {
+      font-size: 18px;
+      line-height: 1;
+      transition: transform .2s ease;
+    }
+
+    .sticky-cta .cta-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+      box-shadow:
+        0 11px 26px rgba(214, 51, 108, .48),
+        inset 0 1px 0 rgba(255,255,255,.28);
+      animation: none;
+    }
+
+    .sticky-cta .cta-btn:hover .cta-arrow {
+      transform: translateX(3px);
+    }
+
+    @keyframes stickyOfferPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    @keyframes stickyCtaGlow {
+      0%, 100% {
+        box-shadow:
+          0 8px 20px rgba(214, 51, 108, .35),
+          0 0 0 0 rgba(255, 92, 154, .18),
+          inset 0 1px 0 rgba(255,255,255,.25);
+      }
+      50% {
+        box-shadow:
+          0 10px 26px rgba(214, 51, 108, .45),
+          0 0 0 6px rgba(255, 92, 154, 0),
+          inset 0 1px 0 rgba(255,255,255,.25);
+      }
+    }
+
+    @media (max-width: 380px) {
+      .sticky-cta {
+        padding: 9px 9px;
+        gap: 7px;
+      }
+
+      .sticky-price {
+        gap: 4px;
+      }
+
+      .sticky-kicker {
+        font-size: 9.5px;
+      }
+
+      .sticky-offer-popup {
+        font-size: 11px !important;
+        padding: 4px 7px;
+      }
+
+      .sticky-price-amt strong {
+        font-size: 21px;
+      }
+
+      .sticky-price-amt .sticky-price-strike {
+        font-size: 10.5px !important;
+      }
+
+      .sticky-trust {
+        gap: 4px;
+        font-size: 8px;
+      }
+
+      .sticky-cta .cta-btn {
+        flex-basis: 36%;
+        min-height: 50px;
+        font-size: 13px;
+        padding: 10px 8px;
+        border-radius: 14px;
+      }
+    }
+
+    /* small improvement */
+    html {
+      scroll-behavior: smooth
+    }
+
+    /* ─── SECTION COMMON ─── */
+    .section-tag {
+      color: var(--secondary);
+      font-size: 32px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 6px
+    }
+
+    .section-sub {
+      font-size: .88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 20px
+    }
+
+
+    /* ============================================
+   MOBILE OPTIMIZATION — max-width: 480px
+   Only font sizes & layout tweaks for mobile.
+   All colors, effects, animations unchanged.
+   ============================================ */
+    @media (max-width: 480px) {
+
+      /* --- NAV BAR --- */
+      .bar {
+        height: 58px;
+        padding: 0 14px;
+      }
+
+      .logo {
+        font-size: 24px;
+        letter-spacing: 1px;
+      }
+
+      .button {
+        font-size: 16px;
+        padding: 7px 13px;
+      }
+
+      /* --- SECTION-1 pain story --- */
+      .header-title {
+        padding: 20px 14px;
+      }
+
+      .header-title h2 {
+        font-size: 22px;
+        /* main heading */
+      }
+
+      .block {
+        height: 130px;
+      }
+
+      .block-info p {
+        font-size: 16px;
+        /* normal text */
+      }
+
+      .truth-banner h3 {
+        font-size: 18px;
+        /* normal heading */
+      }
+
+      .truth-banner p {
+        font-size: 16px;
+        /* normal text */
+      }
+
+      /* --- SECTION-2 product --- */
+      .section-product {
+        padding: 8px 14px;
+      }
+
+      .product-img-wrap {
+        width: 220px;
+        height: 220px;
+      }
+
+      .product-img {
+        width: 220px;
+        height: 220px;
+      }
+
+      .product-name {
+        font-size: 18px;
+        /* normal heading */
+      }
+
+      .product-tagline {
+        font-size: 16px;
+        /* normal text */
+      }
+
+      .product-tagline strong {
+        font-size: 22px;
+        /* main heading */
+      }
+
+      .pbadge {
+        font-size: 14px;
+        padding: 4px 8px;
+      }
+
+      /* --- SECTION-3 how it works --- */
+      .sec-title {
+        font-size: 22px;
+        /* main heading */
+      }
+
+      .step-icon-img {
+        width: 75px;
+        height: 75px;
+      }
+
+      .step-title {
+        font-size: 18px;
+        /* normal heading */
+      }
+
+      .step-desc {
+        font-size: 16px;
+        /* normal text */
+      }
+
+      /* --- SECTION-4 ingredients --- */
+      .pain-wrapper {
+        width: 100%;
+        padding: 24px 0;
+      }
+
+      .pain-title h2 {
+        font-size: 22px;
+        /* main heading */
+      }
+
+      .item-row {
+        padding: 14px 16px;
+      }
+
+      .item-img {
+        width: 70px;
+        height: 70px;
+      }
+
+      .item-content {
+        margin-left: 14px;
+      }
+
+      .item-content p {
+        font-size: 16px;
+        /* normal text */
+      }
+
+      .item-content p span {
+        font-size: 18px;
+        /* normal heading */
+      }
+
+      /* --- SECTION-5-6 doctor --- */
+      .header-section h2 {
+        font-size: 22px;
+        /* main heading */
+      }
+
+      .content-card {
+        margin: -14px 12px 14px 12px;
+        padding: 18px;
+      }
+
+      .highlight-text {
+        font-size: 16px;
+        /* normal text */
+      }
+
+      .description {
+        font-size: 16px;
+        /* normal text */
+      }
+
+      .product-namee {
+        font-size: 18px;
+        /* normal heading */
+      }
+
+      .badge-item {
+        font-size: 14px;
+      }
+
+      .badge-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      /* --- SECTION-7 compare --- */
+      .section-compare {
+        padding: 14px 0;
+      }
+
+      .compare-col-head {
+        font-size: 14px;
+        padding: 0 4px;
+        letter-spacing: 0;
+      }
+
+      .compare-cell {
+        font-size: 14px;
+        padding: 10px 4px;
+      }
+
+      .compare-cell.feature {
+        font-size: 14px;
+        padding-left: 8px;
+      }
+
+      /* --- SECTION-8 how to use --- */
+      .title-area h2 {
+        font-size: 22px;
+        /* main heading */
+        margin-top: 20px;
+      }
+
+      .portal-num {
+        width: 60px;
+        height: 60px;
+        font-size: 28px;
+        border-radius: 14px;
+      }
+
+      .portal-content h4 {
+        font-size: 16px;
+      }
+
+      .portal-content p {
+        font-size: 16px;
+        /* normal text */
+      }
+
+      .portal-item {
+        margin-left: 12px;
+        margin-bottom: 28px;
+      }
+
+      /* --- SECTION-9 before/after --- */
+      .ba-wrap {
+        padding: 22px 12px 26px;
+      }
+
+      .ba-heading {
+        font-size: 22px;
+        /* main heading */
+        margin-bottom: 18px;
+      }
+
+      .ba-img-zone {
+        height: 260px;
+      }
+
+      .ba-img-label {
+        font-size: 16px;
+        /* normal text */
+      }
+
+      .ba-body-label {
+        font-size: 18px;
+        /* normal heading */
+      }
+
+      .ba-body-sublabel {
+        font-size: 16px;
+        /* normal text */
+      }
+
+      .ba-point-text {
+        font-size: 16px;
+        /* normal text */
+      }
+
+      .ba-arrow-pill {
+        font-size: 16px;
+        /* normal text */
+      }
+
+      .ba-result-text strong {
+        font-size: 18px;
+        /* normal heading */
+      }
+
+      .ba-result-text p {
+        font-size: 16px;
+        /* normal text */
+      }
+
+      /* --- SECTION-10 offer --- */
+      .ofr-title {
+        font-size: 22px;
+        /* main heading */
+      }
+
+      .ofr-count-label {
+        font-size: 16px;
+        /* normal text */
+      }
+
+      .ofr-num {
+        font-size: 1.3rem;
+      }
+
+      .ofr-lbl {
+        font-size: 13px;
+      }
+
+      .ofr-perk {
+        font-size: 14px;
+        padding: 8px 6px;
+      }
+
+      .ofr-btn {
+        font-size: 16px;
+        /* normal text */
+        padding: 15px 18px;
+      }
+
+      .ofr-sub {
+        font-size: 14px;
+      }
+
+      /* --- SECTION-11 form --- */
+      /* sizes live with the order-form styles above; kept here so the
+         section list stays complete */
+
+      /* --- SECTION-12 guarantee --- */
+      .header-box h2 {
+        font-size: 22px;
+        /* main heading */
+        margin-top: 20px;
+      }
+
+      .text-content p {
+        font-size: 16px;
+        /* normal text */
+      }
+
+      .img-container {
+        width: 56px;
+        height: 56px;
+      }
+
+      .card-body {
+        padding: 12px;
+        margin-left: 14px;
+      }
+
+      .pro-tip {
+        font-size: 14px;
+        margin-left: 28px;
+      }
+
+      /* --- SECTION-13 testimonials --- */
+      .main-title {
+        font-size: 22px;
+        /* main heading */
+        margin-top: 20px;
+      }
+
+      .wrapper {
+        width: 94%;
+        margin-left: 10px;
+      }
+
+      .split-card {
+        height: 150px;
+      }
+
+      .img-tag {
+        font-size: 13px;
+        padding: 2px 6px;
+      }
+
+      .stars {
+        font-size: 15px;
+      }
+
+      .quote {
+        font-size: 16px;
+        /* normal text */
+        line-height: 1.4;
+      }
+
+      /* --- SECTION-14 FAQ --- */
+      .section-tag {
+        font-size: 22px;
+        /* main heading */
+      }
+
+      .faq-q {
+        font-size: 16px;
+        /* normal text */
+        padding: 12px 14px;
+      }
+
+      .faq-a {
+        font-size: 15px;
+      }
+
+      .cta-btn {
+        font-size: 16px;
+        /* normal text */
+        padding: 14px;
+      }
+
+      /* --- STICKY CTA --- */
+      .sticky-cta {
+        padding: 8px 12px;
+      }
+
+    }
+
+    /* end @media max-width: 480px */
+  </style>
+</head>
+
+<body>
+  <div class="bar">
+    <div class="logo">SLIMAX</div>
+    <a href="#orderForm" class="button">હમણાં ખરીદો</a>
+  </div>
+
+  <section class="sec">
+    <img src="images/banner.avif" class="images" height="700" width="721" height="1225" fetchpriority="high"
+      decoding="async" alt="" alt="">
+  </section>
+
+  <!-- SECTION-1 -->
+  <section class="sect">
+    <div class="pain-story">
+
+      <div class="header-title">
+        <h2>શું તમે પણ આ સમસ્યાઓથી પરેશાન છો?</h2>
+      </div>
+
+      <div class="block">
+        <div class="block-img">
+          <img src="images/2.1.avif" width="300" height="200" loading="lazy" alt="Belly Fat">
+        </div>
+        <div class="block-info">
+          <p>પેટ અને કમરની આસપાસ ઝડપથી Fat જમા થવું</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-img">
+          <img src="images/2.2.avif" width="300" height="200" loading="lazy" alt="Fatigue">
+        </div>
+        <div class="block-info">
+          <p>થોડું કામ કરતાં જ થાક અને શ્વાસ ફૂલવો</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-img">
+          <img src="images/2.3.avif" width="300" height="200" loading="lazy" alt="Energy">
+        </div>
+        <div class="block-info">
+          <p>હંમેશા Low Energy અને ભારેપણું અનુભવવું</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-img">
+          <img src="images/2.4.avif" width="300" height="200" loading="lazy" alt="Clothes">
+        </div>
+        <div class="block-info">
+          <p>કપડાં Tight થવાં અને Confidence ઘટવો</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-img">
+          <img src="images/2.5.avif" width="300" height="200" loading="lazy" alt="Awkward">
+        </div>
+        <div class="block-info">
+          <p>લોકોની સામે Awkward feel કરવું</p>
+        </div>
+      </div>
+
+      <div class="truth-banner">
+        <h3>ખરી સમસ્યા ફક્ત મોટાપો નથી…</h3>
+        <p>આ શરીરની અંદરના <b>toxins</b>, <b>slow metabolism</b> અને <b>fat imbalance</b> નું પરિણામ છે।</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- section-2 -->
+  <section class="sec">
+    <div class="section-product reveal">
+      <div class="sec-eyebrow"
+        style="text-align: center; margin-top:20px; margin-bottom: 40px; font-size: 32px; color: var(--primary); font-weight: 800;">
+        પ્રોડક્ટ સેક્શન</div>
+      <div class="product-img-wrap">
+        <img class="product-img" src="images/product.avif" width="300" height="300" alt="KetoSlim Pro product"
+          loading="lazy">
+        <div class="product-ring"></div>
+      </div>
+      <div class="product-name">હવે ગભરાવાની જરૂર નથી…</div>
+      <p class="product-tagline">👉 રજૂ છે — 100% Ayurvedic Fat Control Formula- <strong
+          style="color: var(--primary); font-size: 32px;"><br> SLIMAX <br></strong>
+        જે ફક્ત વજન ઓછું નથી કરતું…
+        પણ શરીરને અંદરથી detox કરીને fat ને મૂળમાંથી ખતમ કરવામાં મદદ કરે છે।</p>
+      <div class="product-badges">
+        <span class="pbadge">✔ Gym વગર</span>
+        <span class="pbadge"> ✔ Strict diet વગર</span>
+        <span class="pbadge">✔ ઘરે બેઠાં natural fat loss</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- video-section -->
+  <section class="testimonial-section" id="slimaxTestimonial">
+    <div class="counter">
+      <span class="dot"></span> 10,000+ ખુશ ગ્રાહકો
+    </div>
+    <h2>સ્લિમેક્સ ના સાચા પરિણામ</h2>
+    <p class="sub">અમારા ગ્રાહકનો સાચો અનુભવ જુઓ</p>
+
+    <div class="video-wrapper">
+      <video id="testimonialVideo" autoplay muted playsinline loop preload="metadata" poster="images/testimonial-poster.jpg">
+        <source src="images/testimonial.mp4" type="video/mp4">
+        તમારું બ્રાઉઝર વિડિયો ટેગ સપોર્ટ કરતું નથી.
+      </video>
+      <div class="live-badge" id="liveBadge">
+        <span class="blink"></span> ચાલી રહ્યું છે
+      </div>
+      <button class="mute-btn" id="muteBtn" onclick="toggleMute()">🔇</button>
+    </div>
+  </section>
+
+  <!-- section-3 -->
+  <section class="sec">
+    <div class="section-how reveal">
+      <h2 class="sec-title">આ કેવી રીતે કામ કરે છે</em></h2>
+
+      <div class="steps-wrap">
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div style="flex:1">
+            <img class="step-icon-img" src="images/sect-3-1stimg.avif" width="100" height="100" alt="Step 1"
+              loading="lazy">
+            <div class="step-body">
+              <div class="step-title">🧹 Detox Process</div>
+              <p class="step-desc">✔ સૌથી પહેલાં શરીરમાં જમા toxins ને બહાર કાઢે છે — અંદરથી સફાઈ શરૂ થાય છે</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div style="flex:1">
+            <img class="step-icon-img" src="images/sect-3-2ndimg.avif" width="100" height="100" alt="Step 2"
+              loading="lazy">
+            <div class="step-body">
+              <div class="step-title">⚡ Metabolism Boost</div>
+              <p class="step-desc">✔ પછી metabolism ને ઝડપી કરે છે — શરીર વધુ calories burn કરવા લાગે છે</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div style="flex:1">
+            <img class="step-icon-img" src="images/sect-3-3rdimg.avif" width="100" height="100" alt="Step 3"
+              loading="lazy">
+            <div class="step-body">
+              <div class="step-title">🔥 Fat Burning Activation</div>
+              <p class="step-desc">✔ fat burning process ને activate કરે છે અને જૂનું જમા થયેલું fat ધીરે-ધીરે melt કરે
+                છે</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">4</div>
+          <div style="flex:1">
+            <img class="step-icon-img" src="images/sect-3-4thimg.avif" width="100" height="100" alt="Step 4"
+              loading="lazy">
+            <div class="step-body">
+              <div class="step-title">✨ Energy & Transformation</div>
+              <p class="step-desc">✔ સાથે જ energy level વધારે છે અને શરીરને અંદરથી transform કરે છે</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- section-4 -->
+  <section class="sec">
+    <div class="pain-wrapper">
+      <div class="pain-title">
+        <h2><span>મુખ્ય ઘટકો</h2>
+      </div>
+
+      <div class="item-stack">
+
+        <div class="item-row">
+          <div class="item-img">
+            <img src="images/Guggul.avif" width="90" height="90" loading="lazy" alt="Guggul">
+          </div>
+          <div class="item-content">
+            <p><span>✔ ગુગ્ગુલ</span><br>fat breakdown માં મદદ કરે છે</p>
+          </div>
+        </div>
+
+        <div class="item-row">
+          <div class="item-img">
+            <img src="images/triphala.avif" width="90" height="90" loading="lazy" alt="Triphala">
+          </div>
+          <div class="item-content">
+            <p><span>✔ ત્રિફળા</span><br>digestion improve કરે છે</p>
+          </div>
+        </div>
+
+        <div class="item-row">
+          <div class="item-img">
+            <img src="images/tea.avif" width="90" height="90" loading="lazy" alt="Green Tea">
+          </div>
+          <div class="item-content">
+            <p><span>✔ ગ્રીન ટી એક્સટ્રેક્ટ</span> <br>metabolism boost કરે છે</p>
+          </div>
+        </div>
+
+        <div class="item-row" style="border:none;">
+          <div class="item-img">
+            <img src="images/pipli.avif" width="90" height="90" loading="lazy" alt="Pippali">
+          </div>
+          <div class="item-content">
+            <p><span>✔ પિપળી </span><br>fat જમા થતું અટકાવે છે</p>
+          </div>
+        </div>
+
+      </div>
+
+
+
+    </div>
+  </section>
+
+  <!-- section-5-6 -->
+  <section class="sec">
+    <div class="container-450">
+
+      <div class="header-section">
+        <h2>ડોક્ટરની ભલામણ</h2>
+      </div>
+
+      <div class="content-card">
+
+        <img src="images/doctor.avif" alt="Doctor" class="doctor-img" loading="lazy" width="450" height="270">
+
+        <div class="highlight-text">
+          <strong>વધતું વજન માત્ર overeating dari nahi…</strong>
+          <span>શરીરમાં <b>અગ્નિ (પાચનશક્તિ)</b>, <b>આમ (અપચયના અવશેષો)</b> aur <b>metabolism</b> mein imbalance hone par weight grow kar sakta hai.</span>
+        </div>
+
+        <p class="description">
+          <strong>પાચનશક્તિ aur metabolism proper tareeke se kaam na karein,</strong> to body mein heaviness, sluggishness aur weight increase jaise symptoms experience ho sakte hain.
+          <br><br>
+          <strong>આયુર્વેદિક અભિગમ શું કહે છે?</strong> শরীরની અંદરથી support karne ke liye natural herbs se digestion, metabolism aur natural detoxification process ko support karna zaroori hai.
+          <br><br>
+          <strong>આ Ayurvedic formulation</strong> selected natural herbs se ready ki gayi hai, jo <b>pachaan aur metabolism ko support</b> karne aur healthy weight-management routine ke liye useful ho sakti hai.
+        </p>
+
+        <div class="natural-support">
+          <span>🌿</span>
+          <p><strong>પ્રકૃતિથી મળેલા Ayurvedic support</strong><br>સ્વાસ્થ્યના métabolic direction ki taraf ek natural step.</p>
+        </div>
+
+        <div class="product-box">
+          <span class="product-namee">Slimax Powder</span>
+          <small style="color: var(--ink); font-size: 16px;">Natural Detox + Metabolism Support Formula</small>
+        </div>
+
+      </div>
+
+      <div class="trust-badges">
+        <div class="badge-item">
+          <div class="badge-icon">
+            <img src="images/ayurvedic.avif" alt="">
+          </div>
+          100% <br> આયુર્વેદિક
+        </div>
+        <div class="badge-item">
+          <div class="badge-icon">
+            <img src="images/iso-certification.avif" alt="">
+          </div>
+          ISO <br> સર્ટિફાઇડ
+        </div>
+        <div class="badge-item">
+          <div class="badge-icon">
+            <img src="images/gmp.avif" alt="">
+          </div>
+          GMP <br> સર્ટિફાઇડ
+        </div>
+      </div>
+
+      <a href="#orderForm" class="cta-button">વધુ માહિતી મેળવો</a>
+
+    </div>
+  </section>
+
+  <!-- section-7 -->
+  <section class="sec">
+    <div class="section-compare reveal">
+      <h2 class="sec-title">OTHER VS SLIMAX</h2>
+
+      <div class="compare-table">
+        <div class="compare-header">
+          <div class="compare-col-head grey">વિશેષતા</div>
+          <div class="compare-col-head gold">અમારું Formula ✅</div>
+          <div class="compare-col-head grey">બીજા Products ❌</div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-cell feature">Temporary Weight Loss</div>
+          <div class="compare-cell gold-col"><span class="tick">✘</span></div>
+          <div class="compare-cell"><span class="cross">✔</span></div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-cell feature">Root Cause પર કામ</div>
+          <div class="compare-cell gold-col"><span class="tick">✔</span></div>
+          <div class="compare-cell"><span class="cross">✘</span></div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-cell feature">Side Effects નું જોખમ</div>
+          <div class="compare-cell gold-col"><span class="tick">✘</span></div>
+          <div class="compare-cell"><span class="cross">✔</span></div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-cell feature">100% Safe</div>
+          <div class="compare-cell gold-col"><span class="tick">✔</span></div>
+          <div class="compare-cell"><span class="cross">✘</span></div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-cell feature">Weight પાછું વધી જાય છે</div>
+          <div class="compare-cell gold-col"><span class="tick">✘</span></div>
+          <div class="compare-cell"><span class="cross">✔</span></div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-cell feature">Long-term Control</div>
+          <div class="compare-cell gold-col"><span class="tick">✔</span></div>
+          <div class="compare-cell"><span class="cross">✘</span></div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-cell feature">Chemical Based</div>
+          <div class="compare-cell gold-col"><span class="tick">✘</span></div>
+          <div class="compare-cell"><span class="cross">✔</span></div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-cell feature">Pure Ayurvedic</div>
+          <div class="compare-cell gold-col"><span class="tick">✔</span></div>
+          <div class="compare-cell"><span class="cross">✘</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- section-8 -->
+  <section class="sec">
+    <div class="usage-section">
+
+      <div class="title-area">
+        <h2>કેવી રીતે <span>ઉપયોગ કરવો</span></h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="portal-item">
+        <div class="portal-num">01</div>
+        <div class="portal-content">
+          <h4>સમય</h4>
+          <p>રોજ <b>2 વાર</b>, જમ્યા પછી <b>નવશેકા પાણી</b> સાથે લો</p>
+        </div>
+      </div>
+
+      <div class="portal-item">
+        <div class="portal-num">02</div>
+        <div class="portal-content">
+          <h4>નિયમિતતા</h4>
+          <p>સારા result માટે <b>1–3 મહિના</b> સુધી નિયમિત ઉપયોગ કરો</p>
+        </div>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- section-9 -->
+  <section class="sec">
+
+    <div class="ba-wrap">
+
+      <h2 class="ba-heading">પહેલા/પછી</h2>
+
+      <div class="ba-timeline">
+
+        <!-- BEFORE -->
+        <div class="ba-card ba-card-before">
+          <div class="ba-img-zone">
+            <img loading="lazy" width="450" height="380" src="images/before-img.avif" alt="Before">
+            <span class="ba-img-label">❌ પહેલા</span>
+          </div>
+
+          <div class="ba-body">
+            <div class="ba-body-title">
+              <div class="ba-body-icon">😟</div>
+              <div>
+                <div class="ba-body-label">પહેલાની સ્થિતિ</div>
+                <div class="ba-body-sublabel">struggle અને discomfort</div>
+              </div>
+            </div>
+
+            <ul class="ba-points">
+              <li class="ba-point">
+                <div class="ba-point-dot">✕</div>
+                <span class="ba-point-text">ભારે શરીર અને વધતું પેટ</span>
+              </li>
+              <li class="ba-point">
+                <div class="ba-point-dot">✕</div>
+                <span class="ba-point-text">દરેક કામમાં જલ્દી થાકી જવું</span>
+              </li>
+              <li class="ba-point">
+                <div class="ba-point-dot">✕</div>
+                <span class="ba-point-text">low confidence અને awkward feel</span>
+              </li>
+              <li class="ba-point">
+                <div class="ba-point-dot">✕</div>
+                <span class="ba-point-text">કપડાં tight થવાં</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ba-arrow-pill">AFTER RESULT ↓</div>
+
+        <!-- AFTER -->
+        <div class="ba-card ba-card-after">
+          <div class="ba-img-zone">
+            <img loading="lazy" width="450" height="380" src="images/afterimg.avif" alt="After">
+            <span class="ba-img-label">✅ પછી</span>
+          </div>
+
+          <div class="ba-body">
+            <div class="ba-body-title">
+              <div class="ba-body-icon">😎</div>
+              <div>
+                <div class="ba-body-label">પછીની સ્થિતિ</div>
+                <div class="ba-body-sublabel">confidence અને energy</div>
+              </div>
+            </div>
+
+            <ul class="ba-points">
+              <li class="ba-point">
+                <div class="ba-point-dot">✓</div>
+                <span class="ba-point-text">slim, fit અને balanced body</span>
+              </li>
+              <li class="ba-point">
+                <div class="ba-point-dot">✓</div>
+                <span class="ba-point-text">આખો દિવસ energy થી ભરેલો feel</span>
+              </li>
+              <li class="ba-point">
+                <div class="ba-point-dot">✓</div>
+                <span class="ba-point-text">high confidence — લોકો notice કરશે</span>
+              </li>
+              <li class="ba-point">
+                <div class="ba-point-dot">✓</div>
+                <span class="ba-point-text">દરેક outfit પરફેક્ટ fit</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RESULT -->
+      <div class="ba-result-banner">
+        <div class="ba-result-text">
+          <strong>અંતિમ પરિણામ</strong>
+          <p>હવે શરીર ફક્ત slim જ નહીં — confident, active અને attractive બને છે।</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- section-10 -->
+  <section class="sec">
+    <div class="ofr-sec reveal">
+
+      <h2 class="ofr-title">આજની Special Offer</h2>
+
+      <div class="ofr-discount-wrap">
+        <span class="ofr-discount-badge">
+          <i class="fa-solid fa-tag ofr-tag-icon"></i>
+          <span>
+            50% OFF
+            <span class="ofr-tag-sub">LIMITED TIME OFFER</span>
+          </span>
+        </span>
+      </div>
+
+      <div class="ofr-count-wrap">
+        <div class="ofr-count-label"><i class="fa-solid fa-hourglass-half"></i> આ offer ફક્ત આજ માટે — Timer જુઓ:</div>
+        <div class="ofr-count">
+          <div class="ofr-block"><span class="ofr-num" id="ch">00</span><span class="ofr-lbl">કલાક</span></div>
+          <div class="ofr-block"><span class="ofr-num" id="cm">00</span><span class="ofr-lbl">મિનિટ</span></div>
+          <div class="ofr-block"><span class="ofr-num" id="cs">00</span><span class="ofr-lbl">સેકંડ</span></div>
+        </div>
+      </div>
+
+      <div class="ofr-img-box">
+        <img src="images/product.avif" alt="Product" loading="lazy" width="300" height="300">
+      </div>
+
+      <div class="ofr-perks">
+        <div class="ofr-perk">
+          <span class="ofr-icon-circle"><i class="fa-solid fa-truck-fast"></i></span>
+          Free Delivery
+        </div>
+        <div class="ofr-perk">
+          <span class="ofr-icon-circle"><i class="fa-solid fa-money-bill-wave"></i></span>
+          Cash on Delivery
+        </div>
+        <div class="ofr-perk">
+          <span class="ofr-icon-circle"><i class="fa-solid fa-lock"></i></span>
+          Secure Order
+        </div>
+        <div class="ofr-perk">
+          <span class="ofr-icon-circle"><i class="fa-solid fa-box-open"></i></span>
+          Same Day Ship
+        </div>
+      </div>
+
+      <a href="#orderForm" class="ofr-btn"><i class="fa-solid fa-fire"></i> હમણાં Order કરો — Free Delivery મેળવો!</a>
+      <p class="ofr-sub"><i class="fa-solid fa-triangle-exclamation"></i> Stock મર્યાદિત છે — હમણાં order કરો, મોડું ન
+        કરો</p>
+
+    </div>
+
+  </section>
+
+
+
+
+
+
+
+
+  <style>
+    .slimax-sheet-fallback {
+      max-width: 450px; width: 100%; margin: 18px auto 0; padding: 24px 20px;
+      background: #fff7fb; border: 2px solid #d6336c; border-radius: 16px;
+      color: #5a1730; box-shadow: 0 12px 30px rgba(0,0,0,.2);
+    }
+    .slimax-sheet-fallback h2 { text-align:center; margin-bottom:8px; font-size:22px; }
+    .slimax-sheet-fallback p { text-align:center; margin-bottom:16px; }
+    .slimax-sheet-fallback h2, .slimax-sheet-fallback p { display:none; }
+    .slimax-sheet-fallback label { display:block; font-weight:700; margin:12px 0 6px; }
+    .slimax-sheet-fallback input,
+    .slimax-sheet-fallback textarea {
+      width:100%; padding:13px; border:1px solid #e8a8c3; border-radius:9px;
+      font:inherit; background:#fff; color:#222; box-sizing:border-box;
+    }
+    .slimax-sheet-fallback textarea {
+      min-height:90px; resize:vertical; line-height:1.45;
+    }
+    .slimax-sheet-fallback input:invalid,
+    .slimax-sheet-fallback textarea:invalid {
+      border-color:#dc3545; box-shadow:0 0 0 2px rgba(220,53,69,.12);
+    }
+    .slimax-sheet-fallback .slimax-invalid {
+      border-color:#dc3545 !important; box-shadow:0 0 0 2px rgba(220,53,69,.12) !important;
+    }
+    .slimax-sheet-fallback button {
+      width:100%; margin-top:18px; padding:14px; border:0; border-radius:10px;
+      background:#d6336c; color:#fff; font-size:17px; font-weight:700; cursor:pointer;
+    }
+    .slimax-sheet-fallback button:disabled { opacity:.65; cursor:wait; }
+    .slimax-spinner {
+      display:inline-block; width:16px; height:16px; margin-right:8px;
+      vertical-align:-3px; border:2px solid rgba(255,255,255,.45);
+      border-top-color:#fff; border-radius:50%; animation:slimaxSpin .7s linear infinite;
+    }
+    @keyframes slimaxSpin { to { transform:rotate(360deg); } }
+    #slimaxSheetMessage { margin:10px 0 0; font-size:13px; color:#dc3545; }
+  </style>
+
+  <!-- section-11 -->
+  <section class="sec order-band" id="orderForm">
+    <!-- AdyOps Form: Slimax Powder -->
+    <section class="adyops-form-section" style="width:100%;max-width:760px;margin:0 auto;">
+      <div class="adyos-form" data-form="slimax-powder-v4-copy"></div>
+    </section>
+    <script id="adyopsEmbedScript" src="https://app.adyops.com/embed.js" data-form="slimax-powder-v4-copy" data-workspace="slimax" async onerror="showSlimaxSheetFallback()"></script>
+    <!-- End AdyOps Form -->
+
+    <!-- Google Sheet backup form: shown only if AdyOps does not render -->
+    <div id="slimaxSheetFallback" class="slimax-sheet-fallback" style="display:none;">
+      <h2>ઓર્ડર કરવા માટે વિગતો भરો</h2>
+      <p>AdyOps ફોર્મ ઉપલબ્ધ નથી. કૃપા કરીને નીચેની વિગતો भરો.</p>
+      <form id="slimaxSheetForm" novalidate>
+        <label for="slimaxCustomerName">તમારું નામ</label>
+        <input id="slimaxCustomerName" name="name" type="text" placeholder="તમારું પૂરું નામ" minlength="2" required>
+        <label for="slimaxCustomerPhone">મોબાઇલ નંબર</label>
+        <input id="slimaxCustomerPhone" name="phone" type="tel" inputmode="numeric" placeholder="10 અંકનો મોબાઇલ નંબર" maxlength="10" pattern="[6-9][0-9]{9}" required>
+        <label for="slimaxCustomerAddress">સરનામું</label>
+        <textarea id="slimaxCustomerAddress" name="address" placeholder="પ્લોટ / ઘર નંબર સહિતનું સંપૂર્ણ સરનામું" maxlength="300" rows="3" required></textarea>
+        <label for="slimaxCustomerPincode">પિન કોડ</label>
+        <input id="slimaxCustomerPincode" name="pincode" type="tel" inputmode="numeric" placeholder="6 અંકનો પિન કોડ દાખલ કરો" maxlength="6" pattern="[0-9]{6}" required>
+        <button type="submit" id="slimaxSheetSubmit">ઓર્ડર કરો</button>
+        <p id="slimaxSheetMessage" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+
+  <!-- section-12 -->
+  <section class="sec">
+    <div class="usage-section">
+
+      <div class="header-box">
+        <h2>ગેરંટી સેક્શન</h2>
+      </div>
+
+      <div class="timeline-path">
+
+        <div class="step-item">
+          <div class="step-node"></div>
+          <div class="card-body">
+            <div class="img-container">
+              <img src="images/safe.avif" alt="Ayurvedic" loading="lazy" width="150" height="150">
+            </div>
+            <div class="text-content">
+              <p><b>100% આયુર્વેદિક અને Safe</b> ગેરંટી</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-node"></div>
+          <div class="card-body">
+            <div class="img-container">
+              <img src="images/no-chemical.avif" alt="Chemical Free" loading="lazy" width="150" height="150">
+            </div>
+            <div class="text-content">
+              <p>કોઈ <b>harmful chemical</b> નથી</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-node"></div>
+          <div class="card-body">
+            <div class="img-container">
+              <img src="images/no-side-effect.avif" alt="No Side Effect" loading="lazy" width="150" height="150">
+            </div>
+            <div class="text-content">
+              <p>કોઈ <b>side effect</b> નથી</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-node"></div>
+          <div class="card-body">
+            <div class="img-container">
+              <img src="images/long-term.avif" alt="Long Term Safe" loading="lazy" width="150" height="150">
+            </div>
+            <div class="text-content">
+              <p><b>long-term use</b> માટે safe</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pro-tip">
+        શુદ્ધ આયુર્વેદિક જડીબુટ્ટીઓનો ભરોસો!
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- section-13 -->
+  <section class="sec">
+    <div class="wrapper">
+      <h2 class="main-title">હજારો લોકોનો ભરોસો</h2>
+
+      <div class="split-card">
+        <div class="image-side">
+          <img src="images/card-1.avif" loading="lazy" alt="Customer">
+        </div>
+        <div class="content-side">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"પહેલા conscious રહેતો હતો... હવે <span class="success-text">પહેલા કરતાં વધુ confident</span>
+            feel કરું છું।"</p>
+        </div>
+      </div>
+
+      <div class="split-card">
+        <div class="image-side">
+          <img src="images/card-2.avif" loading="lazy" alt="Customer">
+        </div>
+        <div class="content-side">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"Gym વગર change દેખાયો. <span class="success-text">કપડાં હવે આરામથી fit</span> થાય છે।"</p>
+        </div>
+      </div>
+
+      <div class="split-card">
+        <div class="image-side">
+          <img src="images/card-3rd.avif" loading="lazy" alt="Customer">
+        </div>
+        <div class="content-side">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"પેટની ચરબીનો issue હતો... હવે <span class="success-text">digestion પણ સારું</span> થઈ ગયું
+            છે।"</p>
+        </div>
+      </div>
+
+      <div class="split-card">
+        <div class="image-side">
+          <img src="images/card-4.avif" loading="lazy" alt="Customer">
+        </div>
+        <div class="content-side">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"પહેલા થાક રહેતો હતો... હવે body <span class="success-text">active feel થાય છે</span>।"</p>
+        </div>
+      </div>
+
+      <div class="split-card">
+        <div class="image-side">
+          <img src="images/card-5.avif" loading="lazy" alt="Customer">
+        </div>
+        <div class="content-side">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"Confidence પાછો આવવો સૌથી મોટો change છે... <span class="success-text">પોતાનામાં સારું
+              અનુભવ</span> થાય છે।"</p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- section-14 FAQ -->
+  <section class="sec">
+    <div class="faq-section reveal" id="order">
+      <div class="section-tag"> FAQ</div>
+
+      <div class="faq-item">
+        <div class="faq-q">શું આ safe છે? <span class="arrow">▼</span></div>
+        <div class="faq-a">👉 હા, આ 100% આયુર્વેદિક છે</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">કેટલા દિવસમાં અસર દેખાશે? <span class="arrow">▼</span></div>
+        <div class="faq-a">👉 7–15 દિવસમાં ફરક દેખાઈ શકે છે</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">શું diet/exercise વગર કામ કરશે? <span class="arrow">▼</span></div>
+        <div class="faq-a">👉 હા, પણ healthy lifestyle થી result વધુ સારું થશે</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">શું side effects છે? <span class="arrow">▼</span></div>
+        <div class="faq-a">👉 ના, આ સંપૂર્ણ રીતે safe છે</div>
+      </div>
+
+      <div style="margin-top:24px">
+        <a href="#orderForm" class="cta-btn">📦 હમણાં Order કરો — Free Delivery!</a>
+        <p style="text-align:center;font-size:.75rem;color:var(--text-muted);margin-top:8px">
+          ✅ COD ઉપલબ્ધ &nbsp;|&nbsp; 🚚 Free Delivery &nbsp;|&nbsp; 🔒 Secure
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- DISCLAIMER -->
+  <section class="sec">
+    <div class="disclaimer">
+      <p>
+        <span class="disc-icon">⚠️</span>
+        <span><strong>અસ્વીકરણ:</strong> આ એક આયુર્વેદિક સપોર્ટ પ્રોડક્ટ છે।
+          પરિણામ વ્યક્તિ પ્રમાણે અલગ-અલગ હોઈ શકે છે।
+          આ કોઈ બીમારીની સારવારનો વિકલ્પ નથી।</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-logo">SLIMAX</div>
+
+    <p class="footer-meta-disclaimer">
+      આ પેજ Facebook અથવા Meta દ્વારા બનાવવામાં કે સમર્થિત નથી. Facebook એ Meta Platforms, Inc.નું ટ્રેડમાર્ક છે.
+    </p>
+
+    <div class="footer-links">
+      <button type="button" class="footer-link-btn" onclick="openPolicy('privacy')">ગોપનીયતા નીતિ</button>
+      <span class="footer-sep">|</span>
+      <button type="button" class="footer-link-btn" onclick="openPolicy('terms')">નિયમો અને શરતો</button>
+      <span class="footer-sep">|</span>
+      <button type="button" class="footer-link-btn" onclick="openPolicy('refund')">રિફંડ અને રદ્દીકરણ</button>
+    </div>
+
+    <p class="footer-copy">© 2026 SLIMAX. બધા હકો સુરક્ષિત.</p>
+  </footer>
+
+  <!-- POLICY MODALS -->
+  <div class="policy-overlay" id="policyOverlay" onclick="closePolicyOnOverlay(event)">
+    <div class="policy-modal">
+      <div class="policy-modal-head">
+        <h3 id="policyTitle">Policy</h3>
+        <button type="button" class="policy-modal-close" onclick="closePolicy()">✕</button>
+      </div>
+      <div class="policy-modal-body" id="policyBody"></div>
+    </div>
+  </div>
+
+  <script>
+    var policyContent = {
+      privacy: {
+        title: "Privacy Policy",
+        html: `
+      <p>અમે (SLIMAX) તમારી privacy નું સન્માન કરીએ છીએ. આ Policy જણાવે છે કે અમે તમારો ડેટા કેવી રીતે collect, use અને protect કરીએ છીએ.</p>
+      <h4>1. અમે કઈ માહિતી લઈએ છીએ</h4>
+      <p>Order form ભરતી વખતે તમારું નામ, મોબાઇલ નંબર, સરનામું અને પિન કોડ collect કરવામાં આવે છે.</p>
+      <h4>2. ઉપયોગ</h4>
+      <ul>
+        <li>Order process અને delivery માટે</li>
+        <li>Order સંબંધિત communication માટે</li>
+        <li>Customer support માટે</li>
+      </ul>
+      <h4>3. ડેટા સુરક્ષા</h4>
+      <p>તમારી માહિતી સુરક્ષિત રીતે store કરવામાં આવે છે અને કોઈપણ ત્રીજા પક્ષને વેચવામાં આવતી નથી, સિવાય delivery partner ને order fulfill કરવા માટે.</p>
+      <h4>4. સંપર્ક</h4>
+      <p>Privacy સંબંધિત કોઈપણ પ્રશ્ન માટે order form માં આપેલા નંબર પર સંપર્ક કરો.</p>
+    `
+      },
+      terms: {
+        title: "Terms & Conditions",
+        html: `
+      <p>આ website use કરીને તમે નીચેના નિયમો સાથે સંમત થાવ છો.</p>
+      <h4>1. Product Information</h4>
+      <p>SLIMAX એક Ayurvedic support product છે. પરિણામ વ્યક્તિ પ્રમાણે અલગ-અલગ હોઈ શકે છે, અને આ કોઈ બીમારીની સારવારનો વિકલ્પ નથી.</p>
+      <h4>2. Order</h4>
+      <p>Order confirm કર્યા પછી, delivery timeline location પ્રમાણે બદલાઈ શકે છે.</p>
+      <h4>3. Price</h4>
+      <p>Website પર દર્શાવેલ price અને offers સમય-સમય પર બદલાઈ શકે છે.</p>
+      <h4>4. જવાબદારી</h4>
+      <p>Product use કરતાં પહેલાં, ખાસ કરીને pregnancy, breastfeeding અથવા કોઈ medical condition હોય તો, ડોક્ટરની સલાહ લેવી.</p>
+    `
+      },
+      refund: {
+        title: "Refund & Cancellation Policy",
+        html: `
+      <h4>1. Order Cancellation</h4>
+      <p>Order ship થાય તે પહેલાં cancel કરી શકાય છે. Cancellation માટે order form માં આપેલા contact number પર સંપર્ક કરો.</p>
+      <h4>2. Refund</h4>
+      <p>Damaged અથવા wrong product મળે તો, delivery ના 24-48 કલાકની અંદર report કરવાથી replacement અથવા refund process કરવામાં આવશે.</p>
+      <h4>3. Refund Timeline</h4>
+      <p>Approved refund 5-7 business days માં original payment method માં process કરવામાં આવે છે.</p>
+      <h4>4. Non-Returnable</h4>
+      <p>Health અને hygiene કારણોસર, ખોલેલ/વપરાયેલ product return કરી શકાતું નથી, સિવાય કે તે damaged અથવા defective હોય.</p>
+    `
+      }
+    };
+
+    function openPolicy(key) {
+      var data = policyContent[key];
+      if (!data) return;
+      document.getElementById('policyTitle').textContent = data.title;
+      document.getElementById('policyBody').innerHTML = data.html;
+      document.getElementById('policyOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePolicy() {
+      document.getElementById('policyOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closePolicyOnOverlay(e) {
+      if (e.target.id === 'policyOverlay') closePolicy();
+    }
+  </script>
+
+  <!-- STICKY CTA -->
+  <div class="sticky-cta" id="stickyCta">
+    <div class="sticky-price">
+      <div class="sticky-price-top">
+        <span class="sticky-kicker">ફક્ત આજ માટે!</span>
+        <span class="sticky-offer-popup">🏷️ 50% OFF</span>
+      </div>
+
+      <div class="sticky-price-amt">
+        <span class="sticky-price-strike">₹2999</span>
+        <strong>₹1499/-</strong>
+      </div>
+
+      <div class="sticky-trust">
+        <span>🚚 <b>Free Delivery</b></span>
+        <span>•</span>
+        <span>💰 COD</span>
+        <span>•</span>
+        <span>📋 Diet Chart</span>
+      </div>
+    </div>
+
+    <a href="#orderForm" class="cta-btn">
+      Order કરો
+      <span class="cta-arrow">→</span>
+    </a>
+  </div>
+
+  <script>
+    // FAQ Accordion
+    document.querySelectorAll('.faq-q').forEach(function (q) {
+      q.addEventListener('click', function () {
+        var item = q.closest('.faq-item');
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(function (i) { i.classList.remove('open') });
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // Scroll Reveal
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: .12 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+
+    // Sticky CTA Hide Logic
+    (function () {
+      var sc = document.getElementById('stickyCta');
+      var band = document.querySelector('.order-band');
+      var formInView = false;
+
+      // Once the order form is on screen the bar is redundant — and it sits on
+      // top of the fields the user is trying to fill in.
+      if (band && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          formInView = entries[0].isIntersecting;
+          update();
+        }, { threshold: 0.2 }).observe(band);
+      }
+
+      function update() {
+        var nearBottom = (window.innerHeight + window.scrollY) >=
+          document.documentElement.scrollHeight - 80;
+        sc.style.display = (nearBottom || formInView) ? 'none' : 'flex';
+      }
+
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    })();
+
+    // Testimonial Video — play/pause on scroll + mute toggle
+    (function () {
+      var vid = document.getElementById('testimonialVideo');
+      if (!vid) return;
+
+      // Autoplay only while the video is on screen (saves data, keeps sound in sync)
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) {
+            vid.play().catch(function () { /* autoplay blocked until user interacts */ });
+          } else {
+            vid.pause();
+          }
+        }, { threshold: 0.4 }).observe(vid);
+      } else {
+        vid.play().catch(function () { });
+      }
+    })();
+
+    function toggleMute() {
+      var vid = document.getElementById('testimonialVideo');
+      var btn = document.getElementById('muteBtn');
+      vid.muted = !vid.muted;
+      btn.textContent = vid.muted ? '🔇' : '🔊';
+      if (vid.paused) vid.play().catch(function () { });
+    }
+
+    // Countdown Timer
+    (function () {
+      var end = new Date();
+      end.setHours(end.getHours() + 5, end.getMinutes() + 47, end.getSeconds() + 30);
+      function tick() {
+        var now = new Date(), diff = Math.max(0, end - now);
+        var h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
+        document.getElementById('ch').textContent = String(h).padStart(2, '0');
+        document.getElementById('cm').textContent = String(m).padStart(2, '0');
+        document.getElementById('cs').textContent = String(s).padStart(2, '0');
+        if (diff > 0) setTimeout(tick, 1000);
+      }
+      tick();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var fallbackShown = false;
+      var mount = document.querySelector('.adyos-form[data-form="slimax-powder-v4-copy"]');
+      var fallback = document.getElementById('slimaxSheetFallback');
+
+      window.showSlimaxSheetFallback = function () {
+        if (fallbackShown || !fallback) return;
+        fallbackShown = true;
+        fallback.style.display = 'block';
+      };
+
+      function adyopsHasRendered() {
+        if (!mount) return false;
+        return !!mount.querySelector('iframe, form, input, button, select, textarea, [data-adyops-form]');
+      }
+
+      // If the embed script loads but fails to render a usable form, show backup.
+      var observer = new MutationObserver(function () {
+        if (adyopsHasRendered()) {
+          observer.disconnect();
+          clearTimeout(renderCheck);
+        }
+      });
+      if (mount) observer.observe(mount, { childList: true, subtree: true });
+
+      var renderCheck = setTimeout(function () {
+        if (!adyopsHasRendered()) window.showSlimaxSheetFallback();
+        if (observer) observer.disconnect();
+      }, 1000);
+
+      var embedScript = document.getElementById('adyopsEmbedScript');
+      if (embedScript) embedScript.addEventListener('error', window.showSlimaxSheetFallback);
+
+      var backupForm = document.getElementById('slimaxSheetForm');
+      if (!backupForm) return;
+
+      var backupName = document.getElementById('slimaxCustomerName');
+      var backupPhone = document.getElementById('slimaxCustomerPhone');
+      var backupAddress = document.getElementById('slimaxCustomerAddress');
+      var backupPincode = document.getElementById('slimaxCustomerPincode');
+      backupName.setAttribute('pattern', '[A-Za-z]+(?:[ ][A-Za-z]+)*');
+      backupPhone.setAttribute('pattern', '[0-9]{10}');
+      backupPhone.setAttribute('maxlength', '10');
+      backupName.addEventListener('input', function () {
+        this.value = this.value.replace(/[^A-Za-z ]/g, '').replace(/\s+/g, ' ');
+      });
+      backupPhone.addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 10);
+      });
+      backupPincode.addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 6);
+      });
+
+      backupForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var name = document.getElementById('slimaxCustomerName').value.trim().replace(/\s+/g, ' ');
+        var phone = document.getElementById('slimaxCustomerPhone').value;
+        var address = backupAddress.value.trim().replace(/\s+/g, ' ');
+        var pincode = backupPincode.value.trim();
+        var button = document.getElementById('slimaxSheetSubmit');
+        var message = document.getElementById('slimaxSheetMessage');
+        [backupName, backupPhone, backupAddress, backupPincode].forEach(function (field) {
+          field.classList.remove('slimax-invalid');
+        });
+
+        if (!/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(name) || !/^\d{10}$/.test(phone) || !address || !/\d/.test(address) || !/^\d{6}$/.test(pincode)) {
+          if (!/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(name)) backupName.classList.add('slimax-invalid');
+          if (!/^\d{10}$/.test(phone)) backupPhone.classList.add('slimax-invalid');
+          if (!address || !/\d/.test(address)) backupAddress.classList.add('slimax-invalid');
+          if (!/^\d{6}$/.test(pincode)) backupPincode.classList.add('slimax-invalid');
+          message.textContent = 'કૃપા કરીને નામ, મોબાઇલ નંબર, પ્લોટ / ઘર નંબર સાથેનું સરનામું અને 6 અંકનો પિન કોડ દાખલ કરો.';
+          return;
+        }
+
+        button.disabled = true;
+        button.innerHTML = '<span class="slimax-spinner" aria-hidden="true"></span>મોકલાઈ રહ્યું છે...';
+        message.textContent = 'તમારો ઓર્ડર મોકલવામાં આવી રહ્યો છે...';
+
+        var payload = new URLSearchParams();
+        payload.append('name', name);
+        payload.append('phone', phone);
+        payload.append('product', 'Slimax Powder');
+        payload.append('address', address);
+        payload.append('pincode', pincode);
+        payload.append('page_url', window.location.href);
+
+        // Capture Meta Ads UTM parameters from the landing-page URL.
+        // These keys match the Google Apps Script HEADERS exactly.
+        var utmParams = new URLSearchParams(window.location.search);
+        var utmFields = [
+          'utm_source',
+          'utm_medium',
+          'utm_campaign',
+          'utm_campaign_id',
+          'utm_adset',
+          'utm_adset_id',
+          'utm_ad',
+          'utm_ad_id',
+          'utm_content',
+          'utm_term',
+          'utm_placement',
+          'device_platform'
+        ];
+
+        utmFields.forEach(function (field) {
+          payload.append(field, utmParams.get(field) || '');
+        });
+
+        fetch('https://script.google.com/macros/s/AKfycbzJAlhjTUea48v4-yevb1plIzF5lRkcz9FnFoOIebItVoze_hzXJ4CGEiVI4d68SrD00A/exec', {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: payload.toString()
+        }).then(function () {
+          window.location.href = './Thankyou.html';
+        }).catch(function (error) {
+          console.error('Google Sheet backup submission failed:', error);
+          message.textContent = 'સબમિશન મોકલી શકાયું નથી. કૃપા કરીને ફરી પ્રયાસ કરો.';
+          button.disabled = false;
+          button.textContent = 'ઓર્ડર કરો';
+        });
+      });
+    })();
+  </script>
+
+</body>
+
+</html>
